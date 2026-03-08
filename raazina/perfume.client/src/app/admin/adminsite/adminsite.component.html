@@ -1,0 +1,69 @@
+<div class="admin-wrapper" [class.sidebar-open]="isCollapsed" [class.collapsed]="isCollapsed">
+
+  <!-- Floating Toggle Button (outside sidebar) -->
+  <button class="sidebar-toggle-btn" (click)="toggleSidebar()">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <nav class="sidebar">
+    <div class="logo">Admin</div>
+
+    <ul class="nav-links">
+
+      <li routerLink="dashboard" routerLinkActive="active">
+        <i class="fas fa-tachometer-alt"></i>
+        <span class="link-text">Dashboard</span>
+      </li>
+
+      <li routerLink="add-product" routerLinkActive="active">
+        <i class="fas fa-box"></i>
+        <span class="link-text">Add Product</span>
+      </li>
+
+      <li routerLink="add-team" routerLinkActive="active">
+        <i class="fas fa-users"></i>
+        <span class="link-text">Blogs</span>
+      </li>
+
+      <li class="menu-item"
+          routerLink="TotalOrder"
+          routerLinkActive="active"
+          (click)="onTotalOrderClick()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="link-text">Total Order</span>
+
+        <span *ngIf="orderCount > 0" class="badge">
+          {{ orderCount }}
+        </span>
+      </li>
+
+      <li routerLink="notification" routerLinkActive="active">
+        <i class="fas fa-bell"></i>
+        <span class="link-text">Notification</span>
+        <span class="badge2" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+      </li>
+
+
+      <li routerLink="About" routerLinkActive="active">
+        <i class="fa fa-user"></i>
+        <span class="link-text">About</span>
+         
+      </li>
+    </ul>
+
+   
+
+  </nav>
+  
+  <!-- Main Content -->
+  <div class="main-content">
+    <header>
+      <h1>Admin Panel</h1>
+    </header>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,48 @@
+<header class="header">
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="/assets/images/logo new.png" class="logo" />
+    </div>
+
+    <!-- Hamburger Button -->
+    <div class="hamburger" (click)="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul class="nav-center" [class.active]="menuActive">
+      <li><a href="#hero" (click)="scrollOrNavigate('home')">Home</a></li>
+      <li><a href="#about" (click)="scrollOrNavigate('about')">About</a></li>
+      <li><a href="#collections" (click)="scrollOrNavigate('collections')">Fragrances</a></li>
+      <li><a href="#team" (click)="scrollOrNavigate('team')">Blogs</a></li>
+      <li><a href="#contact" (click)="scrollOrNavigate('contact')">Contact</a></li>
+    </ul>
+
+
+    <nav class="nav-right">
+      <button class="btn-outline" *ngIf="!isLoggedIn" (click)="goToLogin()">Login</button>
+      <button class="btn-primary"*ngIf="!isLoggedIn" (click)="goToSignup()">Sign Up</button>
+      <button class="btn-primary"*ngIf="isLoggedIn" (click)="logout()">Logout</button>
+    </nav>
+
+
+
+
+
+
+
+
+
+  </nav>
+
+  <section class="hero"id="hero">
+    <img src="/assets/images/heroimg.png" alt="Hero" class="hero-img" />
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h2>Welcome to Raazina Essence</h2>
+      
+      <p>Crafting Scents from Secret</p>
+    </div>
+  </section>
+</header>

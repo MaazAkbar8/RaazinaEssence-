@@ -1,0 +1,24 @@
+<section class="about-section" id="about">
+  <h1>About</h1>
+  <div class="about-wrapper" *ngIf="aboutList.length > 0; else noData">
+
+    <!-- Left: Image -->
+    <div class="about-left">
+      <div class="image-container">
+        <img [src]="aboutList[0].image" alt="{{ aboutList[0].shopName }}" />
+      </div>
+    </div>
+
+    <!-- Right: Content -->
+    <div class="about-right">
+      <h2>{{ aboutList[0].shopName }}</h2>
+      <p class="subtitle">{{ aboutList[0].title }}</p>
+      <p class="description">{{ aboutList[0].description }}</p>
+      <button class="btn-explore">Explore Collection</button>
+    </div>
+  </div>
+
+  <ng-template #noData>
+    <p>About data is not available.</p>
+  </ng-template>
+</section>

@@ -1,0 +1,16 @@
+# Angular
+node_modules/
+dist/
+.angular/
+
+# Visual Studio
+.vs/
+bin/
+obj/
+
+# Environment
+.env
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,68 @@
+/* Page center */
+.login-wrapper {
+  min-height: 100vh; /* Full screen height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Vertical center */
+  align-items: center; /* Horizontal center */
+  background: #370121;
+}
+  
+
+  /* Form card */
+  .login-wrapper form {
+    width: 100%;
+    max-width: 360px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Heading */
+  .login-wrapper h2 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  /* Form fields */
+  .login-wrapper label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #555;
+  }
+
+  .login-wrapper input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  /* Button */
+  .login-wrapper button {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+    .login-wrapper button:hover {
+      background: #0056b3;
+    }
+
+/* Error message */
+.error {
+  margin-top: 10px;
+  color: #d9534f;
+  text-align: center;
+  font-size: 14px;
+}

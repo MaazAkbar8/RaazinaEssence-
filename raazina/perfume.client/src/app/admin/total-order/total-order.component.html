@@ -1,0 +1,67 @@
+<div class="order-wrapper">
+  <h2>Total Orders</h2>
+
+  <div class="table-responsive">
+    <table class="order-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Contact</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>
+            <img [src]="order.productImage || 'assets/images/perfume8.jpg'"
+                 class="order-img"
+                 alt="Product Image" />
+          </td>
+          <td>{{ order.name }}</td>
+          <td>{{ order.email }}</td>
+          <td>{{ order.contact }}</td>
+          <td>
+            <div class="action-buttons">
+              <button class="view-btn" (click)="order.id && viewOrder(order.id, i + 1)">View</button>
+              <button class="delete-btn" (click)="deleteOrder(order.id)">Delete</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!--pagination button center work -->
+  <div class="pagination-container" *ngIf="totalPages > 1">
+
+    <!-- Previous -->
+    <button class="page-btn"
+            (click)="prevPage()"
+            [disabled]="currentPage === 1">
+      &#8592;
+    </button>
+
+    <!-- Page Info -->
+    <span class="page-info">
+      Page {{ currentPage }} of {{ totalPages }}
+    </span>
+
+    <!-- Next -->
+    <button class="page-btn"
+            (click)="nextPage()"
+            [disabled]="currentPage === totalPages">
+      &#8594;
+    </button>
+
+  </div>
+
+
+
+
+  <div *ngIf="loading" class="loader">Loading...</div>
+  <div *ngIf="!orders.length && !loading">No orders found.</div>
+</div>

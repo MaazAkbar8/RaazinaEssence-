@@ -1,0 +1,174 @@
+/* Container */
+.add-contact-container {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  background-color: #f9fafb;
+  box-sizing: border-box;
+  overflow-x: auto; /* horizontal scroll */
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+  .header h2 {
+    font-size: 1.5rem;
+    color: black;
+  }
+
+/* Table wrapper */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Table */
+.contact-table {
+  width: 100%;
+  min-width: 700px; /* keeps table readable */
+  border-collapse: collapse;
+}
+
+  .contact-table thead {
+    background-color: black;
+    color: white;
+  }
+
+  .contact-table th,
+  .contact-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    white-space: nowrap; /* prevents wrapping */
+  }
+
+  .contact-table td {
+    color: black;
+  }
+
+  .contact-table tbody tr:hover {
+    background-color: #f1f5f9;
+  }
+
+/* Delete button */
+.btn-delete {
+  background-color: red;
+  color: white;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.3s, transform 0.2s;
+}
+
+  .btn-delete:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+
+
+
+
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+/* Arrow buttons */
+.page-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #d4af37; /* Gold */
+  background: transparent;
+  color: #d4af37;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+  /* Hover effect */
+  .page-btn:hover:not(:disabled) {
+    background: #d4af37;
+    color: #000;
+  }
+
+  /* Disabled state */
+  .page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+/* Page text */
+.page-info {
+  font-weight: 600;
+  color: #d4af37;
+  font-size: 16px;
+}
+/* ==========================
+   RESPONSIVE TABLE FOR SMALL SCREENS
+========================== */
+
+/* Tablets */
+@media screen and (max-width: 768px) {
+  .contact-table th,
+  .contact-table td {
+    padding: 10px 8px;
+    font-size: 0.9rem;
+  }
+
+  .header h2 {
+    font-size: 1.3rem;
+  }
+
+  .btn-delete {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Mobile: horizontal scroll only, no vertical stacking */
+@media screen and (max-width: 480px) {
+  .add-contact-container {
+    padding: 10px;
+  }
+
+  .contact-table {
+    min-width: 600px; /* keeps horizontal scroll */
+  }
+
+    .contact-table th,
+    .contact-table td {
+      font-size: 0.85rem;
+      padding: 8px 6px;
+    }
+
+  .btn-delete {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Scrollbar styling */
+.table-responsive::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.3);
+  border-radius: 3px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+  background-color: rgba(0,0,0,0.1);
+}

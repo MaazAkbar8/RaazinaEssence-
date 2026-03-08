@@ -1,0 +1,140 @@
+/* Wrapper to center the container */
+.media-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  background: #f0f2f5;
+}
+
+/* Main container: flex row */
+.media-container {
+  display: flex;
+  flex-direction: row;
+  width: 90%;
+  max-width: 1000px;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+  /* Hover effect */
+  .media-container:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+  }
+
+/* Left: media */
+.media-left {
+  flex: 1; /* takes 50% width */
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 16 / 9; /* maintain ratio */
+  overflow: hidden;
+}
+
+  .media-left img.media-img,
+  .media-left video.media-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    border-radius: 0;
+  }
+
+.media-container:hover .media-left img,
+.media-container:hover .media-left video {
+  transform: scale(1.05);
+}
+
+/* Right: title + description */
+.media-right {
+  flex: 1; /* takes 50% width */
+  padding: 20px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fff;
+}
+
+.media-title {
+  font-size: 2rem;
+  color: #FFD700;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.media-description {
+  font-size: 1.15rem;
+  color: #333;
+  line-height: 1.5;
+}
+
+
+
+/*spinner circle loading*/
+.section-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px; /* height of detail section */
+}
+
+.spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #ddd;
+  border-top: 4px solid #000;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* Responsive for tablets */
+@media (max-width: 1024px) {
+  .media-title {
+    font-size: 1.8rem;
+  }
+
+  .media-description {
+    font-size: 1.05rem;
+  }
+}
+
+/* Responsive for mobile: stack vertically */
+@media (max-width: 768px) {
+  .media-container {
+    flex-direction: column;
+  }
+
+  .media-left {
+    width: 100%;
+    aspect-ratio: auto; /* allow height auto */
+  }
+
+  .media-right {
+    width: 100%;
+    padding: 15px 20px;
+  }
+
+  .media-title {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+  }
+
+  .media-description {
+    font-size: 1rem;
+  }
+
+
+
+}

@@ -1,0 +1,128 @@
+<div class="add-team-container">
+
+  <!-- 🔄 Section Spinner -->
+  <div *ngIf="loading" class="section-loader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- 🔹 Content -->
+  <ng-container *ngIf="!loading">
+
+    <!-- Header -->
+    <div class="header">
+      <h2>Blogs</h2>
+      <button class="btn-add" (click)="openModal()">Add Blog</button>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-responsive">
+      <table class="team-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let member of teamMembers; let i = index">
+            <td>
+              <!-- IMAGE -->
+              <img *ngIf="member.image && !member.image.endsWith('.mp4')"
+                   [src]="member.image"
+                   class="table-image">
+
+              <!-- VIDEO -->
+              <video *ngIf="member.image && member.image.endsWith('.mp4')"
+                     [src]="member.image"
+                     class="table-video"
+                     controls
+                     muted>
+              </video>
+            </td>
+
+
+
+
+            <td>{{ member.title }}</td>
+            <td>{{ member.description }}</td>
+
+            <td>
+              <div class="action-icons-vertical">
+                <i class="fas fa-edit action-icon edit"
+                   (click)="editTeamMember(member, i)"></i>
+
+                <i class="fas fa-trash action-icon delete"
+                   (click)="deleteTeamMember(member)"></i>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="!loading && teamMembers?.length === 0">
+            <td colspan="4" style="text-align:center">
+              No records found
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <div class="modal" [class.show]="showModal">
+      <div class="modal-content">
+        <span class="close" (click)="closeModal()">&times;</span>
+        <h3>{{editMode ? 'Edit Team Member' : 'Add Team Member'}}</h3>
+
+        <form (ngSubmit)="saveTeamMember()">
+
+          <div class="form-group">
+            <label>Image</label>
+            <input type="file" accept="image/*,video/*" (change)="onFileSelected($event)">
+          </div>
+
+          <div *ngIf="teamModel.image">
+            <img *ngIf="teamModel.image.startsWith('data:image')" [src]="teamModel.image" width="120">
+            <video *ngIf="teamModel.image.startsWith('data:video')" [src]="teamModel.image" width="160" controls></video>
+          </div>
+
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" [(ngModel)]="teamModel.title" name="title" required>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea [(ngModel)]="teamModel.description" name="description" required></textarea>
+          </div>
+
+          <div class="modal-buttons">
+            <button type="button" class="btn-close" (click)="closeModal()">Close</button>
+            <button type="submit" class="btn-save">Save</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination-container" *ngIf="totalPages > 1">
+      <button class="page-btn"
+              (click)="prevPage()"
+              [disabled]="currentPage === 1">
+        &#8592;
+      </button>
+
+      <span class="page-info">
+        Page {{ currentPage }} of {{ totalPages }}
+      </span>
+
+      <button class="page-btn"
+              (click)="nextPage()"
+              [disabled]="currentPage === totalPages">
+        &#8594;
+      </button>
+    </div>
+
+  </ng-container>
+</div>

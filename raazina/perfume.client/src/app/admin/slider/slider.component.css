@@ -1,0 +1,109 @@
+.slider-container {
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-add {
+  background-color: #FFC100;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.btn-add:hover {
+  transform: scale(1.1) translate(-50%, -50%);
+  box-shadow: 0 8px 25px rgba(255, 208, 0, 0.8);
+}
+
+.slider-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+  .slider-table th, .slider-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+  }
+
+  .slider-table th {
+    background-color: black;
+    color: white;
+    text-align: left;
+  }
+  .slider-table td {
+    color: black !important; /* force text black */
+  }
+
+.action-icon {
+  font-size: 18px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+  .modal.show {
+    display: flex;
+  }
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 400px;
+}
+
+.close {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-save {
+  background-color: green;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.btn-close {
+  background-color: gray;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.image-preview img {
+  margin-top: 10px;
+  border-radius: 5px;
+}

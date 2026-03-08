@@ -1,0 +1,53 @@
+ 
+
+<div *ngIf="order" class="order-detail-card">
+
+  <!-- LEFT IMAGE -->
+  <div class="image-section">
+    <img [src]="order.productImage || 'assets/images/perfume8.jpg'"
+         class="detail-img" />
+  </div>
+
+  <!-- RIGHT CONTENT -->
+  <div class="content-section">
+    <h2>{{ order.productName }}</h2>
+    <span class="detail-badge">#{{ orderNumber }}</span>
+
+    <div class="detail-row">
+      <strong>Name:</strong>
+      <span>{{ order.name }}</span>
+    </div>
+
+    <div class="detail-row">
+      <strong>Email:</strong>
+      <span>{{ order.email }}</span>
+    </div>
+
+    <div class="detail-row">
+      <strong>Contact:</strong>
+      <span>{{ order.contact }}</span>
+    </div>
+
+    <div class="detail-row">
+      <strong>Address:</strong>
+      <span>{{ order.address }}</span>
+    </div>
+
+    <div class="detail-row">
+      <strong>Quantity:</strong>
+      <span>{{ order.quantity }}</span>
+    </div>
+
+    <div class="detail-row">
+      <strong>Total Price:</strong>
+      <span>Rs {{ order.totalPrice }}</span>
+    </div>
+
+    <div class="button-wrapper">
+      <button class="delete-btn" (click)="deleteOrder(order.id)">
+        Submitted
+      </button>
+    </div>
+  </div>
+  
+</div>

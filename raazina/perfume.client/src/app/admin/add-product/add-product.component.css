@@ -1,0 +1,432 @@
+/* ==========================
+   ADD PRODUCT CONTAINER
+========================== */
+.add-product-container {
+  padding: 20px;
+  background-color: #f9fafb;
+  border-radius: 12px;
+  height: calc(100vh - 80px); /* adjust if header height differs */
+  overflow-y: auto; /* vertical scroll */
+  overflow-x: hidden; /* desktop behavior */
+}
+
+
+.table-image,
+.table-video {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+
+
+.media-slot {
+  position: relative;
+}
+
+.open-file-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: #c62828;
+  color: #fff;
+  cursor: pointer;
+  z-index: 10;
+  font-size: 18px;
+  line-height: 18px;
+}
+
+
+/* ==========================
+   HEADER
+========================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  color: black;
+}
+
+.btn-add {
+  background-color: #FFC100;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+  .btn-add:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(255, 208, 0, 0.8);
+  }
+
+
+
+
+
+.section-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 250px;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 4px solid #e0e0e0;
+  border-top: 4px solid #28a745;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ==========================
+   TABLE RESPONSIVE WRAPPER
+========================== */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==========================
+   PRODUCT TABLE
+========================== */
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1000px; /* forces horizontal scroll */
+}
+
+  .product-table thead {
+    background-color: black;
+    color: white;
+  }
+
+  .product-table th,
+  .product-table td {
+    max-width: 250px; /* set a reasonable width for column */
+    white-space: normal; /* allow text to wrap */
+    word-wrap: break-word; /* break long words if needed */
+    line-height: 1.4em; /* adjust spacing between lines */
+    max-height: 4.2em; /* roughly 3 lines (3 * 1.4em) */
+    overflow: hidden; /* hide excess if more than 3 lines */
+    padding: 8px 10px;
+  }
+  .product-table th{
+      color:white;
+  }
+/* ==========================
+   TABLE IMAGE
+========================== */
+.table-image {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* ==========================
+   ACTION ICONS
+========================== */
+.action-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.action-icon {
+  cursor: pointer;
+  font-size: 16px;
+  transition: opacity 0.3s;
+}
+
+  .action-icon.edit {
+    color: blue;
+  }
+
+  .action-icon.delete {
+    color: red;
+  }
+
+  .action-icon:hover {
+    opacity: 0.8;
+  }
+
+
+
+
+
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+/* Arrow buttons */
+.page-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #d4af37; /* Gold */
+  background: transparent;
+  color: #d4af37;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+  /* Hover effect */
+  .page-btn:hover:not(:disabled) {
+    background: #d4af37;
+    color: #000;
+  }
+
+  /* Disabled state */
+  .page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+/* Page text */
+.page-info {
+  font-weight: 600;
+  color: #d4af37;
+  font-size: 16px;
+}
+
+/* ==========================
+   MODAL
+========================== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  overflow: auto;
+}
+
+  .modal.show {
+    display: block;
+  }
+
+.modal-content {
+  background: white;
+  margin: 5% auto;
+  padding: 20px;
+  border-radius: 12px;
+  width: 400px;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #aaa;
+}
+
+  .close:hover {
+    color: black;
+  }
+
+
+/* row container */
+.media-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+/* each small slot */
+.media-slot {
+  width: 90px;
+  height: 110px;
+}
+
+/* hide file input */
+.media-label input[type="file"] {
+  display: none;
+}
+
+/* preview box */
+.media-preview {
+  width: 100%;
+  height: 100%;
+  border: 2px dashed #aaa;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+  /* plus sign */
+  .media-preview span {
+    font-size: 32px;
+    color: #666;
+  }
+
+  /* preview image */
+  .media-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* preview video */
+  .media-preview video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+/* ==========================
+   FORM
+========================== */
+.form-group {
+  margin-bottom: 15px;
+  color: black;
+}
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    color: black;
+  }
+
+  /* Gender field */
+  .form-group.gender-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+    .form-group.gender-right select {
+      width: 200px;
+    }
+
+/* ==========================
+   MODAL BUTTONS
+========================== */
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.btn-close {
+  background-color: #6b7280;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+  .btn-close:hover {
+    background-color: #4b5563;
+  }
+
+.btn-save {
+  background-color: #10b981;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+  .btn-save:hover {
+    background-color: #059669;
+  }
+
+/* ==========================
+   RESPONSIVE FIX (CRITICAL)
+========================== */
+
+/* Tablets & Mobile */
+@media (max-width: 768px) {
+
+  /* Allow child horizontal scroll */
+  .add-product-container {
+    overflow-x: visible;
+  }
+
+  .product-table {
+    min-width: 1100px;
+  }
+
+    .product-table th,
+    .product-table td {
+      font-size: 13px;
+      padding: 8px 10px;
+    }
+
+  .table-image {
+    width: 40px;
+    height: 40px;
+  }
+
+  .btn-add {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+
+  .product-table {
+    min-width: 1200px; /* strong horizontal scroll */
+  }
+
+    .product-table th,
+    .product-table td {
+      font-size: 12px;
+      padding: 6px 8px;
+    }
+
+  .table-image {
+    width: 30px;
+    height: 30px;
+  }
+
+  .btn-add {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}

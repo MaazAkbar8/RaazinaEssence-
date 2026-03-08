@@ -1,0 +1,53 @@
+<div class="slider-container">
+
+  <!-- Header with Add Image button -->
+  <div class="header">
+    <h2>Slider Images</h2>
+    <button class="btn-add" (click)="openModal()">Add Image</button>
+  </div>
+
+  <!-- Slider Table -->
+  <table class="slider-table">
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th style="text-align:right;">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let img of sliderImages; let i = index">
+        <td><img [src]="img.image" alt="slider" width="150"></td>
+        <td style="text-align:right;">
+          <i class="fas fa-edit action-icon" (click)="editImage(i)" style="color:blue;cursor:pointer;"></i>
+          <i class="fas fa-trash action-icon" (click)="deleteImage(i)" style="color:red;cursor:pointer;margin-left:10px;"></i>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Modal -->
+  <div class="modal" [class.show]="showModal">
+    <div class="modal-content">
+      <span class="close" (click)="closeModal()">&times;</span>
+      <h3>{{ editMode ? 'Edit Image' : 'Add Image' }}</h3>
+
+      <form (ngSubmit)="saveProduct()">
+        <div class="form-group">
+          <label>Image</label>
+          <input type="file" (change)="onFileSelected($event)" accept="image/*" required>
+          <span *ngIf="selectedFileName">{{ selectedFileName }}</span>
+
+          <div *ngIf="productModel.image" class="image-preview">
+            <img [src]="productModel.image" alt="preview" width="150">
+          </div>
+        </div>
+
+        <div class="modal-buttons">
+          <button type="button" class="btn-close" (click)="closeModal()">Close</button>
+          <button type="submit" class="btn-save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>

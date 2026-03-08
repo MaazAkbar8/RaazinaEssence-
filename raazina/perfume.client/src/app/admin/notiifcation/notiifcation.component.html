@@ -1,0 +1,54 @@
+<div class="add-contact-container">
+  <div class="header">
+    <h2>Contact Messages</h2>
+  </div>
+
+  <!-- Responsive wrapper -->
+  <div class="table-responsive">
+    <table class="contact-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Subject</th>
+          <th>Message</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let msg of messages; let i = index">
+          <td data-label="#"> {{ i + 1 }} </td>
+          <td data-label="Full Name"> {{ msg.fullName }} </td>
+          <td data-label="Email"> {{ msg.email }} </td>
+          <td data-label="Subject"> {{ msg.subject }} </td>
+          <td data-label="Message"> {{ msg.message }} </td>
+          <td data-label="Action">
+            <button class="btn-delete" (click)="deleteMessage(msg.id!, i)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="pagination-container" *ngIf="totalPages > 1">
+
+    <button class="page-btn"
+            (click)="prevPage()"
+            [disabled]="currentPage === 1">
+      &#8592;
+    </button>
+
+    <span class="page-info">
+      Page {{ currentPage }} of {{ totalPages }}
+    </span>
+
+    <button class="page-btn"
+            (click)="nextPage()"
+            [disabled]="currentPage === totalPages">
+      &#8594;
+    </button>
+
+  </div>
+</div>

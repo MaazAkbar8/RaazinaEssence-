@@ -1,0 +1,62 @@
+<div class="products-section" id="collections">
+  <h2>Our Fragrances</h2>
+
+  <!-- 🔄 Section Spinner -->
+  <div *ngIf="loading" class="section-loader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- 🔹 Content (only when data loaded) -->
+  <ng-container *ngIf="!loading">
+
+    <!-- Filters -->
+    <div class="filters">
+      <button (click)="applyFilter('All')" [class.active]="filter==='All'">Unisex</button>
+      <button (click)="applyFilter('Male')" [class.active]="filter==='Male'">Male</button>
+      <button (click)="applyFilter('Female')" [class.active]="filter==='Female'">Female</button>
+    </div>
+
+    <!-- Product Cards -->
+    <div class="products-container">
+      <div class="product-card" *ngFor="let p of products">
+        <img [src]="getCardImage(p)"
+             alt="{{ p.title }}"
+             class="product-img">
+
+        <div class="product-info">
+          <h4>{{ p.title }}</h4>
+          <p>{{ p.description }}</p>
+          <span class="price">Rs:{{ p.price }}</span>
+
+          <div class="rating">
+            ⭐ {{ p.averageRating | number:'1.1-1' }} ({{ p.reviewCount }} reviews)
+          </div>
+
+          <button class="buy-btn" (click)="onBuyNow(p.id)">
+            Buy Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container" *ngIf="totalPages > 1">
+      <button class="page-btn"
+              (click)="prevPage()"
+              [disabled]="currentPage === 1">
+        &#8592;
+      </button>
+
+      <span class="page-info">
+        Page {{ currentPage }} of {{ totalPages }}
+      </span>
+
+      <button class="page-btn"
+              (click)="nextPage()"
+              [disabled]="currentPage === totalPages">
+        &#8594;
+      </button>
+    </div>
+
+  </ng-container>
+</div>

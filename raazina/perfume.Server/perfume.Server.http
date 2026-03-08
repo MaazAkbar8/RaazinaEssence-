@@ -1,0 +1,6 @@
+@perfume.Server_HostAddress = http://localhost:5287
+
+GET {{perfume.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

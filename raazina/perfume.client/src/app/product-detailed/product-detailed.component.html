@@ -1,0 +1,113 @@
+<app-header></app-header>
+
+<div class="product-wrapper" *ngIf="product">
+
+  <!-- Spinner -->
+  <div *ngIf="loading" class="section-loader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Product Content -->
+  <div class="product-card" *ngIf="!loading && product">
+
+    <!-- TOP CENTER THUMBNAILS -->
+    <div class="media-thumbnails">
+      <ng-container *ngFor="let m of mediaList">
+        <!-- IMAGE THUMB -->
+        <img *ngIf="!isVideo(m)"
+             [src]="m"
+             (click)="selectMedia(m)"
+             class="thumb">
+
+        <!-- VIDEO THUMB -->
+        <video *ngIf="isVideo(m)"
+               [src]="m"
+               (click)="selectMedia(m)"
+               class="thumb"
+               muted>
+        </video>
+      </ng-container>
+    </div>
+
+    <!-- MAIN DISPLAY -->
+    <div class="main-media">
+      <div class="media-wrapper">
+        <img *ngIf="selectedMedia && !isVideo(selectedMedia)"
+             [src]="selectedMedia"
+             alt="{{ product.title }}" />
+
+        <video *ngIf="selectedMedia && isVideo(selectedMedia)"
+               [src]="selectedMedia"
+               controls
+               muted>
+        </video>
+      </div>
+    </div>
+
+
+    <!-- CONTENT SECTION -->
+    <div class="content-section">
+      <h2>{{ product.title }}</h2>
+      <p>{{ product.description }}</p>
+      <h3>Rs: {{ product.price }}</h3>
+
+      <div class="rating">
+        ⭐ {{ product.averageRating | number:'1.1-1' }}
+        ({{ product.reviewCount }} reviews)
+      </div>
+
+      <button class="buy-btn" (click)="openModal()">Add to Cart</button>
+
+      <div class="review-container">
+        <app-review [productId]="product.id!"></app-review>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" *ngIf="showModal">
+  <div class="modal-box">
+    <h2 class="modal-title">{{ product.title }}</h2>
+
+    <form (ngSubmit)="submitOrder()" #orderForm="ngForm">
+      <input type="text" placeholder="Full Name"
+             required [(ngModel)]="order.name" name="name">
+
+      <input type="email" placeholder="Email"
+             required [(ngModel)]="order.email" name="email">
+
+      <input type="text" placeholder="Contact Number"
+             required [(ngModel)]="order.contact" name="contact">
+  
+      <!-- Bottle Size Dropdown -->
+      <div class="size-row">
+        <select [(ngModel)]="order.size" name="size" (change)="calculateTotal()">
+          <option *ngFor="let s of sizes" [value]="s.value">{{ s.label }}</option>
+        </select>
+      </div>
+      <textarea placeholder="Full Address"
+                required [(ngModel)]="order.address" name="address"></textarea>
+
+      <span>Quantity</span>
+      <input type="number" min="1"
+             placeholder="Quantity"
+             required
+             [(ngModel)]="order.quantity"
+             name="quantity"
+             (ngModelChange)="calculateTotal()">
+
+      <div class="total-price">
+        <span>Total Price</span>
+        <strong>Rs: {{ totalPrice }}</strong>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="cancel-btn" (click)="closeModal()">Cancel</button>
+        <button type="submit" class="submit-btn" [disabled]="!orderForm.valid">Submit Order</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<app-footer></app-footer>

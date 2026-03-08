@@ -1,0 +1,100 @@
+.footer-section {
+  background: #370121; /* Dark footer */
+  color: #fff;
+  padding: 50px 20px 20px 20px;
+  border-radius: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Left Side: Social Media */
+.footer-left h4,
+.footer-center h4,
+.footer-right h4 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #F7EF8A;
+}
+
+.social-links {
+  list-style: none;
+  padding: 0;
+}
+
+  .social-links li {
+    margin-bottom: 10px;
+  }
+
+    .social-links li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s ease;
+    }
+
+      .social-links li a:hover {
+        color: #F7EF8A;
+      }
+
+/* Center: Navigation Links */
+.nav-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+  .nav-links li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+  }
+
+    .nav-links li a:hover {
+      color: #F7EF8A;
+    }
+
+/* Right Side: Shop Info */
+.footer-right p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  color: #aaa;
+  border-top: 1px solid #444;
+  padding-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    gap: 20px;
+  }
+}

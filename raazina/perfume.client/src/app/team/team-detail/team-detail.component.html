@@ -1,0 +1,41 @@
+<app-header></app-header>
+<br />
+<br />
+
+<div class="media-wrapper">
+
+  <!-- 🔄 Section spinner -->
+  <div *ngIf="loading" class="section-loader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- 🔹 Detail content -->
+  <div class="media-container" *ngIf="!loading && member">
+
+    <!-- Left: media -->
+    <div class="media-left">
+      <img *ngIf="isImage(member.image)"
+           [src]="member.image"
+           class="media-img">
+
+      <video *ngIf="isVideo(member.image)"
+             [src]="member.image"
+             class="media-video"
+             controls
+             muted>
+      </video>
+    </div>
+
+    <!-- Right: title + description -->
+    <div class="media-right">
+      <h2 class="media-title">{{ member.title }}</h2>
+      <p class="media-description">{{ member.description }}</p>
+    </div>
+
+  </div>
+
+</div>
+
+<br />
+<br />
+<app-footer></app-footer>

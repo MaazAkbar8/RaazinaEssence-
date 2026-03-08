@@ -1,0 +1,14 @@
+# Visual Studio
+.vs/
+
+# .NET
+bin/
+obj/
+
+# Node / Angular
+node_modules/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db

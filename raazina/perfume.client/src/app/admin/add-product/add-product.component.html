@@ -1,0 +1,203 @@
+ <div class="add-product-container">
+
+  <!-- Header -->
+  <div class="header">
+    <h2>Products</h2>
+    <button class="btn-add" (click)="openModal()">Add Product</button>
+  </div>
+
+  <!-- 🔄 Section Spinner -->
+  <div *ngIf="loading" class="section-loader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- 🔹 Content -->
+  <ng-container *ngIf="!loading">
+
+    <!-- EMPTY STATE -->
+    <div *ngIf="products.length === 0" class="empty-state">
+      No products found
+    </div>
+
+    <!-- Products table -->
+    <div class="table-responsive" *ngIf="products.length > 0">
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th>Media 1</th>
+            <th>Media 2</th>
+            <th>Media 3</th>
+            <th>Media 4</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Gender</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let product of products; let i = index">
+
+            <!-- MEDIA 1 -->
+            <td>
+              <ng-container *ngIf="product.media1">
+                <ng-container *ngIf="isVideo(product.media1); else showImg1">
+                  <video [src]="product.media1" class="table-video" controls></video>
+                </ng-container>
+                <ng-template #showImg1>
+                  <img [src]="product.media1" class="table-image">
+                </ng-template>
+              </ng-container>
+            </td>
+
+            <!-- MEDIA 2 -->
+            <td>
+              <ng-container *ngIf="product.media2">
+                <ng-container *ngIf="isVideo(product.media2); else showImg2">
+                  <video [src]="product.media2" class="table-video" controls></video>
+                </ng-container>
+                <ng-template #showImg2>
+                  <img [src]="product.media2" class="table-image">
+                </ng-template>
+              </ng-container>
+            </td>
+
+            <!-- MEDIA 3 -->
+            <td>
+              <ng-container *ngIf="product.media3">
+                <ng-container *ngIf="isVideo(product.media3); else showImg3">
+                  <video [src]="product.media3" class="table-video" controls></video>
+                </ng-container>
+                <ng-template #showImg3>
+                  <img [src]="product.media3" class="table-image">
+                </ng-template>
+              </ng-container>
+            </td>
+
+            <!-- MEDIA 4 -->
+            <td>
+              <ng-container *ngIf="product.media4">
+                <ng-container *ngIf="isVideo(product.media4); else showImg4">
+                  <video [src]="product.media4" class="table-video" controls></video>
+                </ng-container>
+                <ng-template #showImg4>
+                  <img [src]="product.media4" class="table-image">
+                </ng-template>
+              </ng-container>
+            </td>
+
+            <td>{{ product.title }}</td>
+            <td>{{ product.description }}</td>
+            <td>{{ product.price | currency:'Rs:':'symbol':'1.0-0' }}</td>
+            <td>{{ product.gender }}</td>
+
+            <td>
+              <div class="action-icons">
+                <i class="fas fa-edit action-icon edit"
+                   (click)="editProduct(product, i)"></i>
+                <i class="fas fa-trash action-icon delete"
+                   (click)="deleteProduct(product)"></i>
+              </div>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <!-- Pagination -->
+    <div class="pagination-container" *ngIf="totalPages > 1">
+      <button class="page-btn"
+              (click)="prevPage()"
+              [disabled]="currentPage === 1">
+        &#8592;
+      </button>
+
+      <span class="page-info">
+        Page {{ currentPage }} of {{ totalPages }}
+      </span>
+
+      <button class="page-btn"
+              (click)="nextPage()"
+              [disabled]="currentPage === totalPages">
+        &#8594;
+      </button>
+    </div>
+
+  </ng-container>
+
+
+  <!-- Modal for Add/Edit Product -->
+  <div class="modal" [class.show]="showModal">
+    <div class="modal-content">
+      <span class="close" (click)="closeModal()">&times;</span>
+      <h3>{{ editMode ? 'Edit Product' : 'Add Product' }}</h3>
+
+      <form (ngSubmit)="saveProduct()">
+
+        <!-- Media Slots (Single row horizontally) -->
+        <div class="media-row">
+          <div class="media-slot" *ngFor="let slot of mediaSlots; let i = index">
+
+            <!-- Add special class to last slot -->
+            <label class="media-label" [ngClass]="{'last-slot': i === mediaSlots.length - 1}">
+
+              <!-- Hidden file input -->
+              <input type="file"
+                     (change)="onMediaSelected($event, i)"
+                     accept="image/*,video/*">
+
+              <!-- Preview box -->
+              <div class="media-preview">
+                <img *ngIf="slot.type === 'image'" [src]="slot.url" />
+                <video *ngIf="slot.type === 'video'" [src]="slot.url" controls></video>
+                <span *ngIf="!slot.url">+</span>
+              </div>
+
+              <!-- Top-right button for last slot -->
+              <button *ngIf="i === mediaSlots.length - 1"
+                      type="button"
+                      class="open-file-btn"
+                      (click)="triggerFileInput(i, $event)">
+                +
+              </button>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Other Fields -->
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" [(ngModel)]="productModel.title" name="title" required>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea [(ngModel)]="productModel.description" name="description" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Price</label>
+          <input type="number" [(ngModel)]="productModel.price" name="price" required>
+        </div>
+
+        <div class="form-group gender-right">
+          <label>Gender</label>
+          <select [(ngModel)]="productModel.gender" name="gender" required>
+            <option value="" disabled>Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+
+        <div class="modal-buttons">
+          <button type="button" class="btn-close" (click)="closeModal()">Close</button>
+          <button type="submit" class="btn-save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+

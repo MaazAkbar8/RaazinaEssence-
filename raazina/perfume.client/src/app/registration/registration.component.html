@@ -1,0 +1,82 @@
+<app-header></app-header>
+
+<div class="main-content">
+  <div class="auth-card-container">
+
+    <!-- Card Left: Form -->
+    <div class="auth-card">
+
+      <!-- Tabs for Login / Signup -->
+      <div class="form-tabs">
+        <button [class.active]="isLogin" (click)="showLogin()">Login</button>
+        <button [class.active]="!isLogin" (click)="showSignup()">Signup</button>
+      </div>
+      <!-- LOGIN FORM -->
+      <form *ngIf="isLogin && !isForgotPassword" (ngSubmit)="onLogin()">
+        <input type="email" placeholder="Enter email" [(ngModel)]="loginModel.email" name="email" required>
+        <input type="password" placeholder="Enter password" [(ngModel)]="loginModel.password" name="password" required>
+        <div class="text-end">
+          <a href="#" (click)="showForgotPassword($event)" class="forgot-link">Forgot Password?</a>
+        </div>
+        <button class="btn btn-primary" type="submit">Login</button>
+        <div class="switch-form">
+          Don't have an account?
+          <a href="#" (click)="showSignup($event)">Sign Up</a>
+        </div>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form *ngIf="!isLogin && !isForgotPassword" (ngSubmit)="onSignup()">
+        <input type="text" placeholder="Full Name" [(ngModel)]="signupModel.fullName" name="fullName" required>
+        <input type="email" placeholder="Enter email" [(ngModel)]="signupModel.email" name="email" required>
+        <input type="password" placeholder="Create password" [(ngModel)]="signupModel.password" name="password" required>
+        <button class="btn btn-success" type="submit">Signup</button>
+        <div class="switch-form">
+          Already have an account?
+          <a href="javascript:void(0)" (click)="showLogin($event)">Login</a>
+        </div>
+      </form>
+
+
+      <!-- FORGOT PASSWORD FORM -->
+      <form *ngIf="isForgotPassword" (ngSubmit)="submitForgotPassword()">
+        <h4>Reset Password</h4>
+
+        <input type="email"
+               placeholder="Enter your email"
+               [(ngModel)]="forgotEmail"
+               name="email"
+               required>
+
+        <button class="btn btn-warning" type="submit">
+          Submit
+        </button>
+
+        <p class="text-success" *ngIf="message">
+          {{ message }}
+        </p>
+
+        <div class="switch-form">
+          <a href="javascript:void(0)" (click)="backToLogin($event)">
+            Back to Login
+          </a>
+        </div>
+      </form>
+
+
+
+
+
+    </div>
+
+    
+
+    <!-- Card Right: Image -->
+    <div class="auth-image">
+      <img src="assets/images/passImg.jpg" alt="Login Illustration">
+    </div>
+
+  </div>
+</div>
+
+<app-footer></app-footer>

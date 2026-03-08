@@ -1,0 +1,20 @@
+<app-header></app-header>
+
+<!-- HTML -->
+<div class="reset-password-container">
+  <div class="reset-password-form">
+    <h3>Set New Password</h3>
+    <form (ngSubmit)="submitReset()">
+      <input type="password"
+             placeholder="New password"
+             [(ngModel)]="newPassword"
+             name="password"
+             required>
+      <button class="btn btn-success" type="submit">
+        Reset Password
+      </button>
+      <p class="text-success" *ngIf="message">{{ message }}</p>
+    </form>
+  </div>
+</div>
+<app-footer></app-footer>
